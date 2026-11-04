@@ -1,14 +1,14 @@
 ﻿# flash 1047 — Super Free
 
 [![release](https://img.shields.io/github/v/release/ERETLY/opencode-flash-1047?label=release)](https://github.com/ERETLY/opencode-flash-1047/releases)
-[![tests](https://img.shields.io/badge/tests-145%2F145-brightgreen)](#tests-and-evidence)
+[![tests](https://img.shields.io/badge/tests-148%2F148-brightgreen)](#tests-and-evidence)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![opencode](https://img.shields.io/badge/OpenCode-2.x-black)](https://opencode.ai)
 
 A free **310K-context** `deepseek-v4.1-flash-free` entry for **OpenCode 2.x**, plus the plugin that
 keeps multi-hour sessions from dying, drifting, or quietly getting dumber.
 
-**Version:** v1.8.0 · **Status:** stable — 145/145 unit tests, the compaction/pruning core
+**Version:** v1.8.1 · **Status:** stable — 148/148 unit tests, the compaction/pruning core
 live-verified on OpenCode 2.1.3 · **Cost:** $0 · **Scope:** one provider, one model id, nothing else
 is touched.
 
@@ -402,7 +402,7 @@ A healthy long session looks like: steady `calibrate` lines with `cal` between 0
 **Is the version I installed the version that is running?** Look at the `setup` line:
 
 ```json
-{"at":"setup","plugin":"1.8.0","pid":17136,"guarded":"flash1047/deepseek-v4.1-flash-free", ...}
+{"at":"setup","plugin":"1.8.1","pid":17136,"guarded":"flash1047/deepseek-v4.1-flash-free", ...}
 ```
 
 A `setup` line **without** `plugin` is a different build still held in memory. The runtime re-reads the
@@ -419,7 +419,7 @@ node --experimental-strip-types test/resilience.test.mjs   # Node >= 22.6, no de
 ```
 
 `test/resilience.test.mjs` drives the plugin through a fake session and a fake event stream, so
-behaviour is asserted rather than eyeballed. **Last run: 145 / 145 passed.**
+behaviour is asserted rather than eyeballed. **Last run: 148 / 148 passed.**
 
 | area | asserted |
 |---|---|
@@ -541,7 +541,7 @@ retries. The failure modes it cannot remove are the free pool's latency and load
 ```
 plugin/resilience/index.ts    the OpenCode v2 plugin
 instructions/long-session.md  long-session rules, loaded via the `instructions` array
-test/resilience.test.mjs      regression suite (145 assertions, no dependencies)
+test/resilience.test.mjs      regression suite (148 assertions, no dependencies)
 opencode.snippet.jsonc        reference config fragment (provider + plugin + compaction + instructions)
 scripts/apply-config.js       idempotent config merge + plugin and rules copy (node)
 install.ps1 / install.sh      convenience installers
@@ -579,7 +579,7 @@ Limits worth knowing before you build on it:
 
 ## This release
 
-**v1.8.0 — stable.** One build; nothing about history is needed to use it.
+**v1.8.1 — stable.** One build; nothing about history is needed to use it.
 
 - **Thresholds use the provider's own number, not the estimator.** After every user prompt the
   plugin reads the last completed step's `input + cache.read` from the transcript and treats it as
@@ -636,7 +636,7 @@ Limits worth knowing before you build on it:
 - `.omo/goals/<sessionID>.md` keeps the task, those asks, the additions and your last nudge on disk.
 - After compaction the session continues by itself instead of waiting for "continue".
 - Context pressure asks for full quality and targeted reads, not short answers.
-- 145 assertions; the compaction/pruning core live-verified on OpenCode 2.1.3, the goal/additions
+- 148 assertions; the compaction/pruning core live-verified on OpenCode 2.1.3, the goal/additions
   classification verified against a real chat that exhibited the failure, a five-scenario survival
   probe (anchor, note, disk, twelve-slot cap, pre-task promotion) and a replay of the exact two
   messages from that chat.

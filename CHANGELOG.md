@@ -1,5 +1,23 @@
 ﻿# Changelog
 
+## v1.8.1 – 2026-11-04
+
+A compaction resets the measurement, so a fresh history is not described as 88% full.
+
+### Fixed
+
+- **After a compaction the plugin kept using the pre-compaction sample.** Live: compaction at
+  06:15:25, then `used 272 739 / ratio 0.88` measured 50 seconds later, and the model started
+  limiting itself ("context is at 87%, be surgical") on a history that had just been reset. The
+  sample (`s.real`), the estimate baseline and the note level are now cleared when compaction
+  ends, so the next request measures what is actually there. The test that proves it: after
+  `session.compaction.ended` the same request reports `used 142` instead of 271 000.
+
+### Tests
+
+148 assertions (was 145): a pre-compaction sample is not reused, and no pressure note is replayed
+on the fresh history.
+
 ## v1.8.0 – 2026-10-29
 
 Thresholds use the provider's number, and a pressure note can no longer freeze a session.

@@ -1090,6 +1090,32 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
   check('setup: a later load for the same root still registers hooks', (hooks3.context || []).length === 1, `later=${(hooks3.context || []).length}`)
 }
 
+
+// ---------------------------------------------------------------- compaction resets the sample
+{
+  // Live: 50 s after a compaction the plugin measured 272 739 / 88% from a sample taken before it,
+  // and the model started limiting itself ("context is at 87%, be surgical") on a fresh history.
+  const r = await rig({ contextLimit: 310000 }, undefined, {
+    context: async () => ({
+      messages: [
+        { role: 'assistant', content: [{ type: 'text', text: 'ok' }], tokens: { input: 1000, output: 5, cache: { read: 270000, write: 0 } } },
+      ],
+    }),
+  })
+  await r.prompt('finish the matcher fix and run the corpus')
+  const bigMsgs = [{ role: 'user', content: [{ type: 'text', text: 'x'.repeat(900000) }] }]
+  await r.context(bigMsgs)
+  const warnedBefore = r.log().filter((l) => l.at === 'warn').length
+  check('compaction: the big context does warn', warnedBefore > 0, `warns=${warnedBefore}`)
+
+  await r.emit('session.compaction.ended')
+  const after = [{ role: 'user', content: [{ type: 'text', text: 'continue' }] }]
+  await r.context(after)
+  const line = r.log().filter((l) => l.at === 'ctx').at(-1)
+  check('compaction: a pre-compaction sample is not reused', line?.used < 5000, JSON.stringify(line))
+  check('compaction: no pressure note is replayed on the fresh history', r.log().filter((l) => l.at === 'warn').length === warnedBefore)
+}
+
 const failed = results.filter((r) => !r.ok)
 console.log(`\n${results.length - failed.length}/${results.length} passed`)
 process.exit(failed.length ? 1 : 0)

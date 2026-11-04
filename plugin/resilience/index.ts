@@ -10,7 +10,7 @@ const WIDE_PER_TOKEN = 2.0
 const PLUGIN_ID = 'omni-resilience'
 // Stamped into every `setup` log line, so "is the version I installed actually the version that
 // is running?" is answerable from the log instead of from the file hash.
-const VERSION = '1.8.0'
+const VERSION = '1.8.1'
 
 // Errors that neither a retry nor a resume prompt can fix: a wrong credential, a missing route or a
 // model id the gateway does not know. The old pattern `model.unavailable` matched exactly one
@@ -1558,6 +1558,16 @@ export default {
               if (type === 'session.compaction.ended') {
                 s.anchor = { at: Date.now(), reason: 'compaction' }
                 s.anchorLeft = 2
+                // The history was just replaced by a summary. A sample measured before this point
+                // describes the OLD prompt - live, 272 739 tokens / 88% was measured 50 s after a
+                // compaction, and reusing it told the model the window was nearly full when it had
+                // just been reset ("context is at 87%, be surgical"). Drop every pre-compaction
+                // measurement and let the next request measure again.
+                s.real = null
+                s.prevEst = 0
+                s.noteLevel = 0
+                s.noteRatio = 0
+                s.compactedAt = Date.now()
                 // A summary ends the turn: OpenCode does not continue on its own. Send one short
                 // prompt so the model keeps working instead of waiting for the user to type
                 // "continue" and hope. Only into an idle session, at most 3 times, 60 s apart.
