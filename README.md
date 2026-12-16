@@ -1,6 +1,6 @@
 ﻿# Super Free — always the latest free DeepSeek Flash for OpenCode
 
-[![release](https://img.shields.io/github/v/release/ERETLY/opencode-superfree?label=release)](https://github.com/ERETLY/opencode-superfree/releases)
+[![release](https://img.shields.io/github/v/release/ERETLY/opencode-superfree?label=release&style=flat)](https://github.com/ERETLY/opencode-superfree/releases)
 [![tests](https://img.shields.io/badge/tests-148%2F148-brightgreen)](#tests-and-evidence)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![opencode](https://img.shields.io/badge/OpenCode-2.x-black)](https://opencode.ai)
