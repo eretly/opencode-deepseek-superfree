@@ -1,5 +1,27 @@
 ﻿# Changelog
 
+## v1.9.0 – 2026-12-16
+
+Renamed to **Super Free**; the model is documented as OpenCode's auto-updating free alias.
+
+### Changed
+
+- **Provider renamed `flash1047` → `superfree`; display names are `Super Free`** (provider and
+  model) with no build number in the name. The model key stays `deepseek-v4.1-flash-free` — that is
+  the alias the OpenCode gateway expects and updates to the latest free DeepSeek Flash build.
+- **Installers migrate old configs.** `apply-config.js`, `install.ps1` and `install.sh` add the
+  `superfree` provider and remove the legacy `flash1047` provider key so the picker does not show a
+  stale duplicate. The plugin defaults now guard `superfree/deepseek-v4.1-flash-free`.
+- **README: always the latest free Flash.** `deepseek-v4.1-flash-free` is an OpenCode gateway alias,
+  not a pinned checkpoint; at the time of writing it resolves to DeepSeek V4.1 Flash 1214
+  (`deepseek/deepseek-v4.1-flash-1214`, release 2026-12-14) and earlier resolved to the 1047 build.
+  No config change is needed when OpenCode moves the alias. The repository is renamed
+  `opencode-superfree` (old URLs redirect).
+
+### Tests
+
+148 assertions, unchanged and passing.
+
 ## v1.8.1 – 2026-11-04
 
 A compaction resets the measurement, so a fresh history is not described as 88% full.

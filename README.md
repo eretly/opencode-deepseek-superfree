@@ -1,6 +1,6 @@
-﻿# flash 1047 — Super Free
+﻿# Super Free — always the latest free DeepSeek Flash for OpenCode
 
-[![release](https://img.shields.io/github/v/release/ERETLY/opencode-flash-1047?label=release)](https://github.com/ERETLY/opencode-flash-1047/releases)
+[![release](https://img.shields.io/github/v/release/ERETLY/opencode-superfree?label=release)](https://github.com/ERETLY/opencode-superfree/releases)
 [![tests](https://img.shields.io/badge/tests-148%2F148-brightgreen)](#tests-and-evidence)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![opencode](https://img.shields.io/badge/OpenCode-2.x-black)](https://opencode.ai)
@@ -8,7 +8,15 @@
 A free **310K-context** `deepseek-v4.1-flash-free` entry for **OpenCode 2.x**, plus the plugin that
 keeps multi-hour sessions from dying, drifting, or quietly getting dumber.
 
-**Version:** v1.8.1 · **Status:** stable — 148/148 unit tests, the compaction/pruning core
+**Always the latest model.** `deepseek-v4.1-flash-free` is OpenCode's free **alias**, not a pinned
+checkpoint: OpenCode updates it on its side, so this entry automatically runs whatever the newest
+free DeepSeek Flash build is. At the time of writing it resolves to **DeepSeek V4.1 Flash 1214**
+(`canonical_id: deepseek/deepseek-v4.1-flash-1214`, released 2026-12-14); earlier it was the 1047
+build. Nothing in the config needs editing when OpenCode ships a newer one — the model key stays
+`deepseek-v4.1-flash-free`, and the display name **Super Free** deliberately carries no build
+number. Details in [Always the latest free Flash](#always-the-latest-free-flash).
+
+**Version:** v1.9.0 · **Status:** stable — 148/148 unit tests, the compaction/pruning core
 live-verified on OpenCode 2.1.3 · **Cost:** $0 · **Scope:** one provider, one model id, nothing else
 is touched.
 
@@ -21,7 +29,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 bash install.sh
 ```
 
-Then quit OpenCode completely, reopen it, and pick **flash 1047 - Super Free**. Details in
+Then quit OpenCode completely, reopen it, and pick **Super Free**. Details in
 [Quick start](#quick-start).
 
 ---
@@ -29,24 +37,25 @@ Then quit OpenCode completely, reopen it, and pick **flash 1047 - Super Free**. 
 ## Contents
 
 1. [Who this is for](#who-this-is-for)
-2. [This entry vs the stock entry](#this-entry-vs-the-stock-entry)
-3. [What it fixes](#what-it-fixes)
-4. [Speed expectations](#speed-expectations)
-5. [Quick start](#quick-start)
-6. [How a request flows](#how-a-request-flows)
-7. [Context policy](#context-policy)
-8. [Options](#options)
-9. [Presets](#presets)
-10. [Behaviour reference](#behaviour-reference)
-11. [The log](#the-log)
-12. [Tests and evidence](#tests-and-evidence)
-13. [Troubleshooting](#troubleshooting)
-14. [FAQ](#faq)
-15. [Files](#files)
-16. [Uninstall](#uninstall)
-17. [Free-tier note and limits](#free-tier-note-and-limits)
-18. [This release](#this-release)
-19. [License](#license)
+2. [Always the latest free Flash](#always-the-latest-free-flash)
+3. [This entry vs the stock entry](#this-entry-vs-the-stock-entry)
+4. [What it fixes](#what-it-fixes)
+5. [Speed expectations](#speed-expectations)
+6. [Quick start](#quick-start)
+7. [How a request flows](#how-a-request-flows)
+8. [Context policy](#context-policy)
+9. [Options](#options)
+10. [Presets](#presets)
+11. [Behaviour reference](#behaviour-reference)
+12. [The log](#the-log)
+13. [Tests and evidence](#tests-and-evidence)
+14. [Troubleshooting](#troubleshooting)
+15. [FAQ](#faq)
+16. [Files](#files)
+17. [Uninstall](#uninstall)
+18. [Free-tier note and limits](#free-tier-note-and-limits)
+19. [This release](#this-release)
+20. [License](#license)
 
 ---
 
@@ -67,6 +76,30 @@ Then quit OpenCode completely, reopen it, and pick **flash 1047 - Super Free**. 
   steps. See [Speed expectations](#speed-expectations).
 - **Not OpenCode.** The provider block is OpenCode-specific and the plugin is an OpenCode 2.x plugin.
 
+## Always the latest free Flash
+
+The model key `deepseek-v4.1-flash-free` is an alias served by OpenCode's inference gateway. OpenCode
+maintains it on its side and points it at the newest free DeepSeek Flash release, so a config that
+uses the alias never goes stale and there is no build number to bump in this repo:
+
+| when | what the alias resolved to |
+|---|---|
+| earlier builds | DeepSeek V4.1 Flash 1047 |
+| current (Dec 2026) | **DeepSeek V4.1 Flash 1214 Free** — `canonical_id: deepseek/deepseek-v4.1-flash-1214`, release 2026-12-14 |
+
+- **No version in the name.** The provider key is `superfree` and the display name is **Super Free**
+  for both the provider and the model — neither contains a build number that could go out of date.
+- **Auto-updates with OpenCode.** When the gateway moves the alias to a newer build (1214 replaced
+  1047 without any config change), restarting OpenCode is enough. The provider block, the model key
+  and the plugin scope (`superfree/deepseek-v4.1-flash-free`) all stay the same.
+- **Same alias, same weights as stock.** The stock `opencode/deepseek-v4.1-flash-free` entry uses
+  the same alias; this repo only adds a second provider entry so the tuned window and the plugin
+  can be scoped to it.
+- **Windows are measured, not guaranteed forever.** 310 000 was measured against the current build
+  (319 123 accepted / 325 760 rejected). If a future update changes the gateway ceiling, watch the
+  `ctx` / `calibrate` lines in `.omo/logs/resilience.jsonl` and adjust `contextLimit` /
+  `limit.context` together.
+
 ## This entry vs the stock entry
 
 Same model id, same weights, same $0. The difference is two things: **the declared window** and
@@ -76,7 +109,7 @@ Same model id, same weights, same $0. The difference is two things: **the declar
 
 | | stock `opencode` entry | this entry |
 |---|---|---|
-| model id | `deepseek-v4.1-flash-free` | same |
+| model id | `deepseek-v4.1-flash-free` (alias → latest free build, 1214 now) | same alias, same build |
 | price | $0 | $0 |
 | declared context | 200 000 | **310 000** |
 | where the client compacts | ~170 000 (limit − 15%) | **263 500** (85%) |
@@ -165,8 +198,8 @@ Requirements: OpenCode 2.x. The installers use Node.js or Python **only if prese
 needs neither.
 
 ```bash
-git clone https://github.com/ERETLY/opencode-flash-1047.git
-cd opencode-flash-1047
+git clone https://github.com/ERETLY/opencode-superfree.git
+cd opencode-superfree
 ```
 
 ```powershell
@@ -179,14 +212,14 @@ bash install.sh
 ```
 
 Then **quit OpenCode completely** (tray icon → Quit, not just closing the window) and start it again.
-Pick **flash 1047 - Super Free** in the model list.
+Pick **Super Free** in the model list.
 
 Verification, in order — if all three pass, the install is live:
 
 | check | expected |
 |---|---|
-| model list | `flash1047/deepseek-v4.1-flash-free` appears next to the stock one |
-| `.omo/logs/resilience.jsonl` in your project | a `setup` line with `"guarded":"flash1047/deepseek-v4.1-flash-free"` |
+| model list | `superfree/deepseek-v4.1-flash-free` appears next to the stock one |
+| `.omo/logs/resilience.jsonl` in your project | a `setup` line with `"guarded":"superfree/deepseek-v4.1-flash-free"` |
 | after a few turns | `ctx` lines whose `used` tracks real usage, and no `compact-error` |
 
 Custom config location:
@@ -299,7 +332,7 @@ plugin's, and the shipped config overrides only `keep` and `contextLimit`.
 
 | option | default | meaning |
 |---|---|---|
-| `onlyProviderID` | `flash1047` | the only provider this plugin ever touches |
+| `onlyProviderID` | `superfree` | the only provider this plugin ever touches |
 | `onlyModelID` | `deepseek-v4.1-flash-free` | the only model id it ever touches |
 | `contextLimit` | `310000` | must equal the provider's `limit.context` |
 | `warn` | `0.7` | fraction where the first pressure note appears |
@@ -402,14 +435,14 @@ A healthy long session looks like: steady `calibrate` lines with `cal` between 0
 **Is the version I installed the version that is running?** Look at the `setup` line:
 
 ```json
-{"at":"setup","plugin":"1.8.1","pid":17136,"guarded":"flash1047/deepseek-v4.1-flash-free", ...}
+{"at":"setup","plugin":"1.9.0","pid":17136,"guarded":"superfree/deepseek-v4.1-flash-free", ...}
 ```
 
 A `setup` line **without** `plugin` is a different build still held in memory. The runtime re-reads the
 plugin when it starts a server instance for a project, which usually happens on its own (a new
 `setup` line with the new version appears after the file changes); if it still shows the old
 version, quit the app completely and reopen it. No `setup` line for your session at all is the other,
-more common case: the session is not on `flash1047/deepseek-v4.1-flash-free`, so the plugin is doing
+more common case: the session is not on `superfree/deepseek-v4.1-flash-free`, so the plugin is doing
 exactly what it promises — nothing.
 
 ## Tests and evidence
@@ -486,7 +519,7 @@ instead of pretending to predict them.
 |---|---|
 | **compacts on every turn** | `contextLimit` ≠ provider `limit.context`, or `keep` ≠ `compaction.keep.tokens`. The log shows `compact-error: Nothing to compact yet`. |
 | **runtime compacts before the plugin** | `compaction.buffer` too small; 40 000 puts runtime auto at 270 000, above the plugin's 263 500. |
-| **model missing from the list** | invalid JSONC, wrong provider key (must be `flash1047`), or OpenCode not fully restarted. |
+| **model missing from the list** | invalid JSONC, wrong provider key (must be `superfree`), or OpenCode not fully restarted. |
 | **`400 Model is unavailable`** | the model key must stay `deepseek-v4.1-flash-free`; only `name` is cosmetic. |
 | **no plugin activity** | no `setup` line → wrong path. It must be `~/.config/opencode/plugins/resilience/index.ts`, a **directory** containing `index.ts`. |
 | **`ECONNRESET` after HTTP 200** | the free gateway closed the stream. Handled: transport retry, force-prune on the 2nd, then a clean failure instead of a hang. |
@@ -508,8 +541,20 @@ retry, a resume prompt, or a clean error — not a different model.
 No. The endpoint is OpenCode's free gateway; there is no key to buy.
 
 **Will it break my stock `opencode/deepseek-v4.1-flash-free` entry?**
-No. It adds a separate `flash1047` provider and never edits the stock block. Uninstall removes only
+No. It adds a separate `superfree` provider and never edits the stock block. Uninstall removes only
 what this repo added.
+
+**Does the model version change when OpenCode ships a newer build?**
+Yes — that is the point. The key `deepseek-v4.1-flash-free` is OpenCode's alias for the latest free
+DeepSeek Flash release, so both this entry and the stock one pick up a new build (1047 → 1214, and
+whatever comes next) without editing the config. The display name **Super Free** carries no build
+number.
+
+**I installed v1.8.1 or earlier — what happens to `flash1047`?**
+Run the installer again or edit the config by hand: rename the provider key `flash1047` to
+`superfree`, set `onlyProviderID` in the plugin options to `superfree`, and set the display names
+to **Super Free**. The installers do this automatically and remove the legacy `flash1047` provider
+key; the model key stays `deepseek-v4.1-flash-free`.
 
 **Why 310 000 and not 320 000?**
 Because 319 123 was accepted and 325 760 was rejected by the gateway. 310 000 leaves room for
@@ -526,7 +571,7 @@ prefer no shell at all.
 
 **Can I use it with a different model?**
 The provider block is specific to `deepseek-v4.1-flash-free` and the plugin is scoped to
-`flash1047/deepseek-v4.1-flash-free`. Point it at something else and it does nothing — by design.
+`superfree/deepseek-v4.1-flash-free`. Point it at something else and it does nothing — by design.
 
 **Why does output sometimes stop mid-sentence and then continue?**
 A dead stream gets retried. The retry is visible in the log as `retry` / `transport-fail`; it is not
@@ -553,7 +598,7 @@ LICENSE                       MIT
 ## Uninstall
 
 1. Quit OpenCode.
-2. Remove the `flash1047` provider block, the `plugins` entry with `"./plugins/resilience"`, and —
+2. Remove the `superfree` provider block, the `plugins` entry with `"./plugins/resilience"`, and —
    if you only added it for this install — the tuned `compaction` block.
 3. Remove `~/.config/opencode/plugins/resilience/` and, if you added it,
    `~/.config/opencode/instructions/long-session.md` plus its `instructions` entry.
@@ -579,7 +624,20 @@ Limits worth knowing before you build on it:
 
 ## This release
 
-**v1.8.1 — stable.** One build; nothing about history is needed to use it.
+**v1.9.0 — stable.**
+
+- **Renamed to Super Free.** Provider key `superfree` (was `flash1047`), display names **Super
+  Free** for provider and model, with no build number in the name. The model key stays
+  `deepseek-v4.1-flash-free`.
+- **The model auto-updates with OpenCode.** `deepseek-v4.1-flash-free` is the gateway's alias for
+  the latest free DeepSeek Flash build — 1214 now, 1047 earlier — so there is no version to bump
+  here. See [Always the latest free Flash](#always-the-latest-free-flash).
+- **Installers migrate old configs.** `apply-config.js`, `install.ps1` and `install.sh` remove the
+  legacy `flash1047` provider key and write the new `superfree` entry. README, INSTALL.md and the
+  repo name (`opencode-superfree`) follow the rename.
+- **Plugin logic unchanged.** 148/148 assertions pass.
+
+Highlights shipped in v1.8.x (still current):
 
 - **Thresholds use the provider's own number, not the estimator.** After every user prompt the
   plugin reads the last completed step's `input + cache.read` from the transcript and treats it as

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Idempotent installer for the "flash 1047" model + resilience plugin.
+// Idempotent installer for the "Super Free" model + resilience plugin.
 // Usage: node scripts/apply-config.js [--dry-run]
 const fs = require('fs')
 const path = require('path')
@@ -15,14 +15,14 @@ const cfgDir = dirArg ? path.resolve(dirArg) : path.join(os.homedir(), '.config'
 
 const PROVIDER = {
   npm: '@ai-sdk/openai-compatible',
-  name: 'flash 1047',
+  name: 'Super Free',
   options: {
     baseURL: 'https://opencode.ai/inference/openai/v1',
     apiKey: 'public',
   },
   models: {
     'deepseek-v4.1-flash-free': {
-      name: 'flash 1047 - Super Free',
+      name: 'Super Free',
       limit: { context: 310000, output: 32000 },
       capabilities: {
         tools: true,
@@ -45,7 +45,7 @@ const PROVIDER = {
 const PLUGIN = {
   package: './plugins/resilience',
   options: {
-    onlyProviderID: 'flash1047',
+    onlyProviderID: 'superfree',
     onlyModelID: 'deepseek-v4.1-flash-free',
     contextLimit: 310000,
     keep: 32000,
@@ -177,7 +177,9 @@ function mergeConfig(file) {
   }
 
   cfg.provider = cfg.provider || {}
-  cfg.provider.flash1047 = PROVIDER
+  // Remove the provider key used before the Super Free rename so the picker shows one entry.
+  delete cfg.provider.flash1047
+  cfg.provider.superfree = PROVIDER
 
   const priorCompaction = cfg.compaction && typeof cfg.compaction === 'object' ? cfg.compaction : {}
   cfg.compaction = {
@@ -213,7 +215,7 @@ function createConfig() {
   const file = path.join(cfgDir, 'opencode.json')
   const cfg = {
     $schema: 'https://opencode.ai/config.json',
-    provider: { flash1047: PROVIDER },
+    provider: { superfree: PROVIDER },
     compaction: COMPACTION,
     plugins: [PLUGIN],
     instructions: withInstructions([]),
@@ -231,7 +233,7 @@ try {
   const file = findConfig()
   if (file) mergeConfig(file)
   else createConfig()
-  console.log('\ndone. restart OpenCode and pick "flash 1047 - Super Free" (provider flash1047).')
+  console.log('\ndone. restart OpenCode and pick "Super Free" (provider superfree).')
 } catch (e) {
   console.error('install failed:', e.message)
   process.exit(1)

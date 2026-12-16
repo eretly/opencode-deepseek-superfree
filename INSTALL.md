@@ -50,23 +50,23 @@ Do not overwrite the destination if it already exists and differs: the user may 
 
 ## 2. Merge this into the config file
 
-Add the `flash1047` key inside the top-level `provider` object, the plugin entry inside the
+Add the `superfree` key inside the top-level `provider` object, the plugin entry inside the
 top-level `plugins` array, the rules file inside the top-level `instructions` array, and tune
 the top-level `compaction` object. Keep everything else that is already in the file.
 
 ```jsonc
 {
   "provider": {
-    "flash1047": {
+    "superfree": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "flash 1047",
+      "name": "Super Free",
       "options": {
         "baseURL": "https://opencode.ai/inference/openai/v1",
         "apiKey": "public"
       },
       "models": {
         "deepseek-v4.1-flash-free": {
-          "name": "flash 1047 - Super Free",
+          "name": "Super Free",
           "limit": { "context": 310000, "output": 32000 },
           "capabilities": {
             "tools": true,
@@ -96,7 +96,7 @@ the top-level `compaction` object. Keep everything else that is already in the f
     {
       "package": "./plugins/resilience",
       "options": {
-        "onlyProviderID": "flash1047",
+        "onlyProviderID": "superfree",
         "onlyModelID": "deepseek-v4.1-flash-free",
         "contextLimit": 310000,
         "keep": 32000,
@@ -117,7 +117,12 @@ the top-level `compaction` object. Keep everything else that is already in the f
 Rules:
 
 - The model **key** must stay `deepseek-v4.1-flash-free` — that string is sent upstream as the
-  model name. Only `name` is cosmetic.
+  model name. Only `name` is cosmetic. This key is OpenCode's free alias for the **latest** free
+  DeepSeek Flash build (1214 at the time of writing, 1047 earlier); OpenCode updates it on its side,
+  so do not pin a build number in the key or the display name.
+- The provider key is `superfree` and the display name is **Super Free**. If the config still has the
+  legacy `flash1047` provider from v1.8.1 or earlier, remove that key after adding `superfree` (the
+  installers do this automatically).
 - Do not remove or modify the existing `opencode` provider. The point is to have both models.
 - The `instructions` entry must be a `~/` or absolute path (relative entries are searched from
   the workspace upward, not from the config directory). If `instructions` already contains an
@@ -149,7 +154,7 @@ again. The plugin, providers and compaction settings load at startup.
 
 ## 4. Verify
 
-1. The model picker shows **flash 1047 - Super Free** with provider `flash1047`, next to the
+1. The model picker shows **Super Free** with provider `superfree`, next to the
    original **DeepSeek V4.1 Flash Free**.
 2. Send any short prompt to the new model; it answers normally.
 3. In the project directory, `.omo/logs/resilience.jsonl` contains a line with `"at":"setup"`,

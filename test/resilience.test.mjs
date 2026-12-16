@@ -16,7 +16,7 @@ const check = (name, cond, detail = '') => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** Fresh plugin instance with a controllable session + event stream. */
-async function rig(options = {}, model = { providerID: 'flash1047', id: 'deepseek-v4.1-flash-free' }, over = {}, beforeSetup = null) {
+async function rig(options = {}, model = { providerID: 'superfree', id: 'deepseek-v4.1-flash-free' }, over = {}, beforeSetup = null) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'res-'))
   const hooks = {}
   const calls = { prompt: [], compact: 0, switchModel: 0, context: 0 }
@@ -35,7 +35,7 @@ async function rig(options = {}, model = { providerID: 'flash1047', id: 'deepsee
   const ctx = {
     location: { directory: root },
     options: {
-      onlyProviderID: 'flash1047',
+      onlyProviderID: 'superfree',
       onlyModelID: 'deepseek-v4.1-flash-free',
       ...options,
     },
@@ -162,7 +162,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
 // ---------------------------------------------------------------- token clamp
 {
   const r = await rig()
-  const ev = { sessionID: 'ses_test', model: { providerID: 'flash1047', id: 'deepseek-v4.1-flash-free' }, system: [], messages: [], options: { maxTokens: 64000 } }
+  const ev = { sessionID: 'ses_test', model: { providerID: 'superfree', id: 'deepseek-v4.1-flash-free' }, system: [], messages: [], options: { maxTokens: 64000 } }
   await r.hooks.context[0](ev)
   check('context: maxTokens clamped to the model output limit', ev.options.maxTokens === 32000)
 }
@@ -172,7 +172,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
   const r = await rig({ ceiling: 20000, margin: 2000 })
   const ev = {
     sessionID: 'ses_test',
-    model: { providerID: 'flash1047', id: 'deepseek-v4.1-flash-free' },
+    model: { providerID: 'superfree', id: 'deepseek-v4.1-flash-free' },
     system: [],
     messages: [{ role: 'user', content: [{ type: 'text', text: 'x'.repeat(50000) }] }],
     options: { maxTokens: 32000 },
@@ -760,7 +760,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
   // HTTP 200, no status, body just stops: this is the free gateway cutting a long reasoning stream
   const etrunc = await r.retry({ type: 'provider.invalid-output', message: 'OpenAI Chat stream ended without finish_reason' })
   check('retry truncated stream: retried as transport', etrunc.decision?.retry === true, `delay=${etrunc.decision?.delay}`)
-  const eframe = await r.retry({ type: 'provider.invalid-output', message: 'Invalid flash1047/openai-compatible-chat stream event' })
+  const eframe = await r.retry({ type: 'provider.invalid-output', message: 'Invalid superfree/openai-compatible-chat stream event' })
   check('retry cut stream frame: retried as transport', eframe.decision?.retry === true)
   const rtr = await rig()
   await rtr.retry({ type: 'provider.invalid-output', message: 'OpenAI Chat stream ended without finish_reason' })
@@ -976,7 +976,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
   const r = await rig()
   const lines = r.log()
   const setup = lines.find((l) => l.at === 'setup')
-  check('log: setup records the guarded entry', setup?.guarded === 'flash1047/deepseek-v4.1-flash-free')
+  check('log: setup records the guarded entry', setup?.guarded === 'superfree/deepseek-v4.1-flash-free')
   check('log: setup records that model switching is disabled', setup?.modelSwitching === 'disabled')
   check('log: setup stamps the plugin version', /^\d+\.\d+\.\d+$/.test(setup?.plugin || ''), `plugin=${setup?.plugin}`)
 }
@@ -1056,12 +1056,12 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
   const hooks2 = {}
   const ctx2 = {
     location: { directory: r.root },
-    options: { onlyProviderID: 'flash1047', onlyModelID: 'deepseek-v4.1-flash-free' },
+    options: { onlyProviderID: 'superfree', onlyModelID: 'deepseek-v4.1-flash-free' },
     session: {
       hook: (name, fn) => {
         (hooks2[name] ||= []).push(fn)
       },
-      get: async () => ({ status: { type: 'idle' }, outcome: 'failed', model: { providerID: 'flash1047', id: 'deepseek-v4.1-flash-free' } }),
+      get: async () => ({ status: { type: 'idle' }, outcome: 'failed', model: { providerID: 'superfree', id: 'deepseek-v4.1-flash-free' } }),
       context: async () => ({ messages: [] }),
       prompt: async () => {},
       compact: async () => {},

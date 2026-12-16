@@ -2,16 +2,16 @@
   // Merge these blocks into ~/.config/opencode/opencode.jsonc
   // Keep everything that is already in your file.
   "provider": {
-    "flash1047": {
+    "superfree": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "flash 1047",
+      "name": "Super Free",
       "options": {
         "baseURL": "https://opencode.ai/inference/openai/v1",
         "apiKey": "public"
       },
       "models": {
         "deepseek-v4.1-flash-free": {
-          "name": "flash 1047 - Super Free",
+          "name": "Super Free",
           "limit": { "context": 310000, "output": 32000 },
           "capabilities": {
             "tools": true,
@@ -49,7 +49,7 @@
     {
       "package": "./plugins/resilience",
       "options": {
-        "onlyProviderID": "flash1047",
+        "onlyProviderID": "superfree",
         "onlyModelID": "deepseek-v4.1-flash-free",
         "contextLimit": 310000,
         // must equal compaction.keep.tokens: the runtime cannot compact below it

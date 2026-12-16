@@ -4,7 +4,7 @@ set -eu
 ROOT=$(cd "$(dirname "$0")" && pwd)
 CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 
-echo "flash 1047 installer"
+echo "Super Free installer"
 echo "config dir: $CFG_DIR"
 
 mkdir -p "$CFG_DIR/plugins/resilience"
@@ -79,13 +79,15 @@ try:
 except json.JSONDecodeError:
     cfg = json.loads(strip(raw))
 
-cfg.setdefault('provider', {})['flash1047'] = {
+# Remove the provider key used before the Super Free rename so the picker shows one entry.
+cfg.setdefault('provider', {}).pop('flash1047', None)
+cfg.setdefault('provider', {})['superfree'] = {
     'npm': '@ai-sdk/openai-compatible',
-    'name': 'flash 1047',
+    'name': 'Super Free',
     'options': {'baseURL': 'https://opencode.ai/inference/openai/v1', 'apiKey': 'public'},
     'models': {
         'deepseek-v4.1-flash-free': {
-            'name': 'flash 1047 - Super Free',
+            'name': 'Super Free',
             'limit': {'context': 310000, 'output': 32000},
             'capabilities': {
                 'tools': True, 'reasoning': True,
@@ -108,7 +110,7 @@ plugins = [p for p in plugins
 plugins.append({
     'package': './plugins/resilience',
     'options': {
-        'onlyProviderID': 'flash1047',
+        'onlyProviderID': 'superfree',
         'onlyModelID': 'deepseek-v4.1-flash-free',
         'contextLimit': 310000,
         'keep': 32000,
@@ -155,4 +157,4 @@ else
 fi
 
 echo ""
-echo 'done. Restart OpenCode and pick "flash 1047 - Super Free".'
+echo 'done. Restart OpenCode and pick "Super Free".'

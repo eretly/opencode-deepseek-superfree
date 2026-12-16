@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $cfgDir = if ($ConfigDir) { $ConfigDir } else { Join-Path $HOME '.config\opencode' }
 
-Write-Host 'flash 1047 installer' -ForegroundColor Cyan
+Write-Host 'Super Free installer' -ForegroundColor Cyan
 Write-Host "config dir: $cfgDir"
 
 # ---------- 1. plugin ----------
@@ -57,14 +57,14 @@ $cfg = ConvertFrom-Jsonc $raw
 
 $provider = [ordered]@{
   npm     = '@ai-sdk/openai-compatible'
-  name    = 'flash 1047'
+  name    = 'Super Free'
   options = [ordered]@{
     baseURL = 'https://opencode.ai/inference/openai/v1'
     apiKey  = 'public'
   }
   models  = [ordered]@{
     'deepseek-v4.1-flash-free' = [ordered]@{
-      name         = 'flash 1047 - Super Free'
+      name         = 'Super Free'
       limit        = [ordered]@{ context = 310000; output = 32000 }
       capabilities = [ordered]@{
         tools       = $true
@@ -87,7 +87,7 @@ $provider = [ordered]@{
 $pluginEntry = [ordered]@{
   package = './plugins/resilience'
   options = [ordered]@{
-    onlyProviderID = 'flash1047'
+    onlyProviderID = 'superfree'
     onlyModelID    = 'deepseek-v4.1-flash-free'
     contextLimit   = 310000
     keep           = 32000
@@ -114,7 +114,9 @@ $cp | Add-Member -NotePropertyName buffer -NotePropertyValue 40000 -Force
 $cfg | Add-Member -NotePropertyName compaction -NotePropertyValue $cp -Force
 
 if (-not $cfg.PSObject.Properties['provider']) { $cfg | Add-Member -NotePropertyName provider -NotePropertyValue ([pscustomobject]@{}) }
-$cfg.provider | Add-Member -NotePropertyName flash1047 -NotePropertyValue ([pscustomobject]$provider) -Force
+# Remove the provider key used before the Super Free rename so the picker shows one entry.
+if ($cfg.provider.PSObject.Properties['flash1047']) { $cfg.provider.PSObject.Properties.Remove('flash1047') }
+$cfg.provider | Add-Member -NotePropertyName superfree -NotePropertyValue ([pscustomobject]$provider) -Force
 
 $kept = @()
 if ($cfg.PSObject.Properties['plugins'] -and $cfg.plugins) {
@@ -150,4 +152,4 @@ Write-Host "config  -> $cfgFile" -ForegroundColor Green
 Write-Host "backup  -> $backup"
 
 Write-Host ''
-Write-Host 'done. Quit OpenCode completely, start it again, then pick "flash 1047 - Super Free".' -ForegroundColor Cyan
+Write-Host 'done. Quit OpenCode completely, start it again, then pick "Super Free".' -ForegroundColor Cyan
