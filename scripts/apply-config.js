@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Idempotent installer for the "Super Free" model + resilience plugin.
+// Idempotent installer for the "DeepSeek Super Free" model + resilience plugin.
 // Usage: node scripts/apply-config.js [--dry-run]
 const fs = require('fs')
 const path = require('path')
@@ -15,14 +15,14 @@ const cfgDir = dirArg ? path.resolve(dirArg) : path.join(os.homedir(), '.config'
 
 const PROVIDER = {
   npm: '@ai-sdk/openai-compatible',
-  name: 'Super Free',
+  name: 'DeepSeek Super Free',
   options: {
     baseURL: 'https://opencode.ai/inference/openai/v1',
     apiKey: 'public',
   },
   models: {
     'deepseek-v4.1-flash-free': {
-      name: 'Super Free',
+      name: 'DeepSeek Super Free',
       limit: { context: 310000, output: 32000 },
       capabilities: {
         tools: true,
@@ -177,7 +177,7 @@ function mergeConfig(file) {
   }
 
   cfg.provider = cfg.provider || {}
-  // Remove the provider key used before the Super Free rename so the picker shows one entry.
+  // Remove the provider key used before the DeepSeek Super Free rename so the picker shows one entry.
   delete cfg.provider.flash1047
   cfg.provider.superfree = PROVIDER
 
@@ -233,7 +233,7 @@ try {
   const file = findConfig()
   if (file) mergeConfig(file)
   else createConfig()
-  console.log('\ndone. restart OpenCode and pick "Super Free" (provider superfree).')
+  console.log('\ndone. restart OpenCode and pick "DeepSeek Super Free" (provider superfree).')
 } catch (e) {
   console.error('install failed:', e.message)
   process.exit(1)

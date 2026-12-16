@@ -4,7 +4,7 @@ set -eu
 ROOT=$(cd "$(dirname "$0")" && pwd)
 CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 
-echo "Super Free installer"
+echo "DeepSeek Super Free installer"
 echo "config dir: $CFG_DIR"
 
 mkdir -p "$CFG_DIR/plugins/resilience"
@@ -79,15 +79,15 @@ try:
 except json.JSONDecodeError:
     cfg = json.loads(strip(raw))
 
-# Remove the provider key used before the Super Free rename so the picker shows one entry.
+# Remove the provider key used before the DeepSeek Super Free rename so the picker shows one entry.
 cfg.setdefault('provider', {}).pop('flash1047', None)
 cfg.setdefault('provider', {})['superfree'] = {
     'npm': '@ai-sdk/openai-compatible',
-    'name': 'Super Free',
+    'name': 'DeepSeek Super Free',
     'options': {'baseURL': 'https://opencode.ai/inference/openai/v1', 'apiKey': 'public'},
     'models': {
         'deepseek-v4.1-flash-free': {
-            'name': 'Super Free',
+            'name': 'DeepSeek Super Free',
             'limit': {'context': 310000, 'output': 32000},
             'capabilities': {
                 'tools': True, 'reasoning': True,
@@ -157,4 +157,4 @@ else
 fi
 
 echo ""
-echo 'done. Restart OpenCode and pick "Super Free".'
+echo 'done. Restart OpenCode and pick "DeepSeek Super Free".'

@@ -1,5 +1,20 @@
 ﻿# Changelog
 
+## v1.9.1 – 2026-12-16
+
+"DeepSeek" added to the name: **DeepSeek Super Free**.
+
+### Changed
+
+- Provider and model display names are now **DeepSeek Super Free** (was `Super Free`), and the
+  repository is renamed `opencode-deepseek-superfree` (old URLs redirect).
+- The provider key stays `superfree` and the model key stays `deepseek-v4.1-flash-free`.
+- Installers, config snippet, INSTALL.md and README follow the rename; plugin version bump only.
+
+### Tests
+
+148 assertions, unchanged and passing.
+
 ## v1.9.0 – 2026-12-16
 
 Renamed to **Super Free**; the model is documented as OpenCode's auto-updating free alias.

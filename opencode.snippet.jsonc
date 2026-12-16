@@ -4,14 +4,14 @@
   "provider": {
     "superfree": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Super Free",
+      "name": "DeepSeek Super Free",
       "options": {
         "baseURL": "https://opencode.ai/inference/openai/v1",
         "apiKey": "public"
       },
       "models": {
         "deepseek-v4.1-flash-free": {
-          "name": "Super Free",
+          "name": "DeepSeek Super Free",
           "limit": { "context": 310000, "output": 32000 },
           "capabilities": {
             "tools": true,

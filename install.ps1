@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $cfgDir = if ($ConfigDir) { $ConfigDir } else { Join-Path $HOME '.config\opencode' }
 
-Write-Host 'Super Free installer' -ForegroundColor Cyan
+Write-Host 'DeepSeek Super Free installer' -ForegroundColor Cyan
 Write-Host "config dir: $cfgDir"
 
 # ---------- 1. plugin ----------
@@ -57,14 +57,14 @@ $cfg = ConvertFrom-Jsonc $raw
 
 $provider = [ordered]@{
   npm     = '@ai-sdk/openai-compatible'
-  name    = 'Super Free'
+  name    = 'DeepSeek Super Free'
   options = [ordered]@{
     baseURL = 'https://opencode.ai/inference/openai/v1'
     apiKey  = 'public'
   }
   models  = [ordered]@{
     'deepseek-v4.1-flash-free' = [ordered]@{
-      name         = 'Super Free'
+      name         = 'DeepSeek Super Free'
       limit        = [ordered]@{ context = 310000; output = 32000 }
       capabilities = [ordered]@{
         tools       = $true
@@ -114,7 +114,7 @@ $cp | Add-Member -NotePropertyName buffer -NotePropertyValue 40000 -Force
 $cfg | Add-Member -NotePropertyName compaction -NotePropertyValue $cp -Force
 
 if (-not $cfg.PSObject.Properties['provider']) { $cfg | Add-Member -NotePropertyName provider -NotePropertyValue ([pscustomobject]@{}) }
-# Remove the provider key used before the Super Free rename so the picker shows one entry.
+# Remove the provider key used before the DeepSeek Super Free rename so the picker shows one entry.
 if ($cfg.provider.PSObject.Properties['flash1047']) { $cfg.provider.PSObject.Properties.Remove('flash1047') }
 $cfg.provider | Add-Member -NotePropertyName superfree -NotePropertyValue ([pscustomobject]$provider) -Force
 
@@ -152,4 +152,4 @@ Write-Host "config  -> $cfgFile" -ForegroundColor Green
 Write-Host "backup  -> $backup"
 
 Write-Host ''
-Write-Host 'done. Quit OpenCode completely, start it again, then pick "Super Free".' -ForegroundColor Cyan
+Write-Host 'done. Quit OpenCode completely, start it again, then pick "DeepSeek Super Free".' -ForegroundColor Cyan

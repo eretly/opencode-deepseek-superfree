@@ -10,7 +10,7 @@ const WIDE_PER_TOKEN = 2.0
 const PLUGIN_ID = 'omni-resilience'
 // Stamped into every `setup` log line, so "is the version I installed actually the version that
 // is running?" is answerable from the log instead of from the file hash.
-const VERSION = '1.9.0'
+const VERSION = '1.9.1'
 
 // Errors that neither a retry nor a resume prompt can fix: a wrong credential, a missing route or a
 // model id the gateway does not know. The old pattern `model.unavailable` matched exactly one
@@ -284,7 +284,7 @@ export default {
       warnMode: String(opts.warnMode ?? 'tail') === 'system' ? 'system' : 'tail',
     }
 
-    // Hard scope. The plugin exists for exactly one entry: Super Free / deepseek-v4.1-flash-free.
+    // Hard scope. The plugin exists for exactly one entry: DeepSeek Super Free / deepseek-v4.1-flash-free.
     // It never switches models and it never manages any other model's session - if the guarded
     // model is not the one in use, every behaviour below is a no-op.
     const ONLY = String(opts.onlyModelID ?? DEFAULTS.modelID).trim()

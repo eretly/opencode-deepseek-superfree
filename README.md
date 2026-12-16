@@ -1,6 +1,6 @@
-﻿# Super Free — always the latest free DeepSeek Flash for OpenCode
+﻿# DeepSeek Super Free — always the latest free DeepSeek Flash for OpenCode
 
-[![release](https://img.shields.io/github/v/release/ERETLY/opencode-superfree?label=release&style=flat)](https://github.com/ERETLY/opencode-superfree/releases)
+[![release](https://img.shields.io/github/v/release/ERETLY/opencode-deepseek-superfree?label=release&style=flat)](https://github.com/ERETLY/opencode-deepseek-superfree/releases)
 [![tests](https://img.shields.io/badge/tests-148%2F148-brightgreen)](#tests-and-evidence)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![opencode](https://img.shields.io/badge/OpenCode-2.x-black)](https://opencode.ai)
@@ -13,10 +13,10 @@ checkpoint: OpenCode updates it on its side, so this entry automatically runs wh
 free DeepSeek Flash build is. At the time of writing it resolves to **DeepSeek V4.1 Flash 1214**
 (`canonical_id: deepseek/deepseek-v4.1-flash-1214`, released 2026-12-14); earlier it was the 1047
 build. Nothing in the config needs editing when OpenCode ships a newer one — the model key stays
-`deepseek-v4.1-flash-free`, and the display name **Super Free** deliberately carries no build
-number. Details in [Always the latest free Flash](#always-the-latest-free-flash).
+`deepseek-v4.1-flash-free`, and the display name **DeepSeek Super Free** deliberately carries no
+build number. Details in [Always the latest free Flash](#always-the-latest-free-flash).
 
-**Version:** v1.9.0 · **Status:** stable — 148/148 unit tests, the compaction/pruning core
+**Version:** v1.9.1 · **Status:** stable — 148/148 unit tests, the compaction/pruning core
 live-verified on OpenCode 2.1.3 · **Cost:** $0 · **Scope:** one provider, one model id, nothing else
 is touched.
 
@@ -29,7 +29,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 bash install.sh
 ```
 
-Then quit OpenCode completely, reopen it, and pick **Super Free**. Details in
+Then quit OpenCode completely, reopen it, and pick **DeepSeek Super Free**. Details in
 [Quick start](#quick-start).
 
 ---
@@ -87,8 +87,9 @@ uses the alias never goes stale and there is no build number to bump in this rep
 | earlier builds | DeepSeek V4.1 Flash 1047 |
 | current (Dec 2026) | **DeepSeek V4.1 Flash 1214 Free** — `canonical_id: deepseek/deepseek-v4.1-flash-1214`, release 2026-12-14 |
 
-- **No version in the name.** The provider key is `superfree` and the display name is **Super Free**
-  for both the provider and the model — neither contains a build number that could go out of date.
+- **No version in the name.** The provider key is `superfree` and the display name is
+  **DeepSeek Super Free** for both the provider and the model — neither contains a build number
+  that could go out of date.
 - **Auto-updates with OpenCode.** When the gateway moves the alias to a newer build (1214 replaced
   1047 without any config change), restarting OpenCode is enough. The provider block, the model key
   and the plugin scope (`superfree/deepseek-v4.1-flash-free`) all stay the same.
@@ -198,8 +199,8 @@ Requirements: OpenCode 2.x. The installers use Node.js or Python **only if prese
 needs neither.
 
 ```bash
-git clone https://github.com/ERETLY/opencode-superfree.git
-cd opencode-superfree
+git clone https://github.com/ERETLY/opencode-deepseek-superfree.git
+cd opencode-deepseek-superfree
 ```
 
 ```powershell
@@ -212,7 +213,7 @@ bash install.sh
 ```
 
 Then **quit OpenCode completely** (tray icon → Quit, not just closing the window) and start it again.
-Pick **Super Free** in the model list.
+Pick **DeepSeek Super Free** in the model list.
 
 Verification, in order — if all three pass, the install is live:
 
@@ -435,7 +436,7 @@ A healthy long session looks like: steady `calibrate` lines with `cal` between 0
 **Is the version I installed the version that is running?** Look at the `setup` line:
 
 ```json
-{"at":"setup","plugin":"1.9.0","pid":17136,"guarded":"superfree/deepseek-v4.1-flash-free", ...}
+{"at":"setup","plugin":"1.9.1","pid":17136,"guarded":"superfree/deepseek-v4.1-flash-free", ...}
 ```
 
 A `setup` line **without** `plugin` is a different build still held in memory. The runtime re-reads the
@@ -547,14 +548,14 @@ what this repo added.
 **Does the model version change when OpenCode ships a newer build?**
 Yes — that is the point. The key `deepseek-v4.1-flash-free` is OpenCode's alias for the latest free
 DeepSeek Flash release, so both this entry and the stock one pick up a new build (1047 → 1214, and
-whatever comes next) without editing the config. The display name **Super Free** carries no build
-number.
+whatever comes next) without editing the config. The display name **DeepSeek Super Free** carries
+no build number.
 
 **I installed v1.8.1 or earlier — what happens to `flash1047`?**
 Run the installer again or edit the config by hand: rename the provider key `flash1047` to
 `superfree`, set `onlyProviderID` in the plugin options to `superfree`, and set the display names
-to **Super Free**. The installers do this automatically and remove the legacy `flash1047` provider
-key; the model key stays `deepseek-v4.1-flash-free`.
+to **DeepSeek Super Free**. The installers do this automatically and remove the legacy `flash1047`
+provider key; the model key stays `deepseek-v4.1-flash-free`.
 
 **Why 310 000 and not 320 000?**
 Because 319 123 was accepted and 325 760 was rejected by the gateway. 310 000 leaves room for
@@ -623,6 +624,10 @@ Limits worth knowing before you build on it:
   and treat them as the source of truth.
 
 ## This release
+
+**v1.9.1 — stable.** "DeepSeek" joined the name: **DeepSeek Super Free** for the provider and
+model display names, repository `opencode-deepseek-superfree`. Provider key (`superfree`) and
+model key (`deepseek-v4.1-flash-free`) are unchanged; 148/148 assertions pass.
 
 **v1.9.0 — stable.**
 
